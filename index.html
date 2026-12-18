@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكواد سلسلة الـ 30 تحدّياً في تطوير الويب | aimen.dev</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #0e0e10;
+      color: #f4f4f5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    .code-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+    pre::-webkit-scrollbar {
+      height: 6px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: #18181b;
+      border-radius: 9999px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 9999px;
+    }
+    .card-html { border-color: rgba(227, 79, 38, 0.35); }
+    .card-html:hover { border-color: rgba(227, 79, 38, 0.8); box-shadow: 0 0 24px -8px rgba(227, 79, 38, 0.35); }
+    .card-css { border-color: rgba(56, 189, 248, 0.35); }
+    .card-css:hover { border-color: rgba(56, 189, 248, 0.8); box-shadow: 0 0 24px -8px rgba(56, 189, 248, 0.35); }
+    .card-js { border-color: rgba(247, 223, 30, 0.35); }
+    .card-js:hover { border-color: rgba(247, 223, 30, 0.8); box-shadow: 0 0 24px -8px rgba(247, 223, 30, 0.3); }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-white">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#0e0e10]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 via-sky-500 to-yellow-400 p-[1.5px]">
+          <div class="flex h-full w-full items-center justify-center rounded-[10px] bg-[#121215] code-font text-xs font-bold text-white">&lt;/&gt;</div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="code-font text-base font-bold tracking-tight text-white">aimen.dev</span>
+            <span class="rounded-full border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 text-[11px] font-medium text-zinc-300">30 حلقة</span>
+          </div>
+          <p class="text-xs text-zinc-400">مكتبة أكواد سلسلة تيك توك الجاهزة للنسخ</p>
+        </div>
+      </div>
+
+      <button id="savedToggleBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-700 hover:text-white">
+        <svg class="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+        <span>المحفوظة</span>
+        <span id="savedCountBadge" class="rounded-md bg-zinc-800 px-1.5 py-0.5 code-font text-[11px] text-zinc-200">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 pb-16 pt-6">
+    <!-- Hero Banner -->
+    <section class="mb-6 rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-zinc-900/90 to-[#121215] p-5 sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">أكواد سلسلة الـ 30 تحدّياً في تطوير الويب</h1>
+          <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">ابحث برقم الحلقة أو اسم الخاصية، وانسخ الكود مباشرة بضغطة زر واحدة بدون تنسيق زائد.</p>
+        </div>
+        <div class="flex shrink-0 items-center gap-2 text-xs">
+          <span class="rounded-lg border border-orange-500/30 bg-orange-500/10 px-2.5 py-1.5 font-semibold text-orange-400 code-font">HTML ×10</span>
+          <span class="rounded-lg border border-sky-400/30 bg-sky-400/10 px-2.5 py-1.5 font-semibold text-sky-400 code-font">CSS ×10</span>
+          <span class="rounded-lg border border-yellow-400/30 bg-yellow-400/10 px-2.5 py-1.5 font-semibold text-yellow-300 code-font">JS ×10</span>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1">
+          <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث برقم الحلقة (مثل 18) أو الكود (مثل grid, dialog, Set)..."
+            class="w-full rounded-xl border border-zinc-800 bg-[#0c0c0e] py-2.5 pl-10 pr-10 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-sky-500/70 focus:ring-2 focus:ring-sky-500/20"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="مسح البحث"
+            class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="filterGroup" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-lang="ALL" class="filter-btn rounded-xl border border-white bg-white px-3.5 py-2 text-xs font-bold text-zinc-950 transition">الكل</button>
+          <button type="button" data-lang="HTML" class="filter-btn rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 code-font text-xs font-semibold text-zinc-300 transition hover:border-orange-500/50 hover:text-orange-400">HTML</button>
+          <button type="button" data-lang="CSS" class="filter-btn rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 code-font text-xs font-semibold text-zinc-300 transition hover:border-sky-400/50 hover:text-sky-400">CSS</button>
+          <button type="button" data-lang="JS" class="filter-btn rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 code-font text-xs font-semibold text-zinc-300 transition hover:border-yellow-400/50 hover:text-yellow-300">JS</button>
+        </div>
+      </div>
+
+      <div class="mt-3 flex items-center justify-between text-xs text-zinc-500">
+        <span id="resultsCount">عرض 30 من 30 حلقة</span>
+        <span id="activeModeLabel" class="hidden text-amber-400">وضع العرض: الحلقات المحفوظة فقط</span>
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <section id="cardsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="hidden rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 px-6 py-14 text-center">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-800/80 text-zinc-400">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+        </svg>
+      </div>
+      <h2 class="text-base font-bold text-white">لا توجد حلقات مطابقة</h2>
+      <p class="mt-1 text-sm text-zinc-400">جرّب البحث برقم آخر أو إعادة ضبط الفلاتر لعرض جميع الأكواد.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 rounded-xl bg-white px-4 py-2 text-xs font-bold text-zinc-950 transition hover:bg-zinc-200">
+        عرض جميع الحلقات (30)
+      </button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-900 bg-[#0b0b0d] py-6 text-center text-xs text-zinc-500">
+    <p>سلسلة الـ 30 تحدّياً في تطوير الويب • <span class="code-font font-semibold text-zinc-300">aimen.dev</span></p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-xl border border-emerald-500/40 bg-zinc-900/95 px-4 py-2.5 text-sm font-semibold text-emerald-300 opacity-0 shadow-2xl backdrop-blur transition-all duration-200"
+  >
+    <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">تم نسخ الكود بنجاح!</span>
+  </div>
+
+  <script>
+    const EPISODES = [
+      {
+        id: 1, day: 1, lang: "HTML",
+        title: "إغلاق النوافذ المنبثقة بدون JavaScript",
+        desc: "استخدم وسم dialog مع نموذج method=\"dialog\" لإغلاق النافذة تلقائياً.",
+        code: `<dialog open>\n  <p>أهلاً بك في موقعنا!</p>\n  <form method="dialog">\n    <button>إغلاق</button>\n  </form>\n</dialog>`
+      },
+      {
+        id: 2, day: 1, lang: "CSS",
+        title: "توسيط أي عنصر بسطرين فقط",
+        desc: "توسيط عمودي وأفقي مثالي في منتصف الشاشة عبر CSS Grid.",
+        code: `.parent {\n  display: grid;\n  place-items: center;\n  min-height: 100vh;\n}`
+      },
+      {
+        id: 3, day: 1, lang: "JS",
+        title: "إزالة العناصر المكررة من مصفوفة",
+        desc: "حذف التكرار بسطر واحد باستخدام كائن Set وعامل التفكيك.",
+        code: `const numbers = [1, 2, 2, 3, 4, 4, 5];\nconst unique = [...new Set(numbers)];\nconsole.log(unique); // [1, 2, 3, 4, 5]`
+      },
+      {
+        id: 4, day: 2, lang: "HTML",
+        title: "قائمة بحث تلقائية بدون مكتبات خارجية",
+        desc: "إكمال تلقائي وفلترة فورية للخيارات عبر وسم datalist.",
+        code: `<input list="langs" placeholder="اختر لغة برمجة..." />\n<datalist id="langs">\n  <option value="HTML"></option>\n  <option value="CSS"></option>\n  <option value="JavaScript"></option>\n</datalist>`
+      },
+      {
+        id: 5, day: 2, lang: "CSS",
+        title: "تلوين مربعات الاختيار وأشرطة التمرير بسطر واحد",
+        desc: "غيّر لون عناصر الإدخال لتطابق هوية موقعك عبر accent-color.",
+        code: `input[type="checkbox"],\ninput[type="radio"],\ninput[type="range"] {\n  accent-color: #ff0055;\n}`
+      },
+      {
+        id: 6, day: 2, lang: "JS",
+        title: "تبديل قيم متغيرين بدون متغير ثالث",
+        desc: "استخدام التفكيك المصفوفي لتبديل المتغيرين في سطر واحد.",
+        code: `let a = "أول", b = "ثاني";\n[a, b] = [b, a];\nconsole.log(a, b); // "ثاني" "أول"`
+      },
+      {
+        id: 7, day: 3, lang: "HTML",
+        title: "تسريع الموقع بتحميل الصور الكسول",
+        desc: "تأجيل تحميل الصور السفلية حتى يقترب منها المستخدم أثناء التمرير.",
+        code: `<img src="photo.jpg" loading="lazy" alt="صورة عالية الدقة" />`
+      },
+      {
+        id: 8, day: 3, lang: "CSS",
+        title: "التمرير السلس في الصفحة بدون JavaScript",
+        desc: "اجعل التنقل بين أقسام الصفحة انسيابياً بسطر CSS واحد.",
+        code: `html {\n  scroll-behavior: smooth;\n}`
+      },
+      {
+        id: 9, day: 3, lang: "JS",
+        title: "نسخ النص إلى الحافظة بضغطة زر",
+        desc: "استخدام Clipboard API الحديثة لنسخ النصوص بأمان وسرعة.",
+        code: `const copyText = async (text) => {\n  await navigator.clipboard.writeText(text);\n  console.log("تم النسخ بنجاح!");\n};`
+      },
+      {
+        id: 10, day: 4, lang: "HTML",
+        title: "عرض صور مختلفة حسب حجم الشاشة",
+        desc: "تخصيص صورة للهاتف وأخرى للكمبيوتر تلقائياً عبر وسم picture.",
+        code: `<picture>\n  <source media="(max-width: 600px)" srcset="mobile.jpg" />\n  <img src="desktop.jpg" alt="بانر الموقع" />\n</picture>`
+      },
+      {
+        id: 11, day: 4, lang: "CSS",
+        title: "شبكة بطاقات متجاوبة بدون Media Queries",
+        desc: "ترتيب تلقائي للبطاقات على جميع الشاشات عبر auto-fit وminmax.",
+        code: `.cards-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 1rem;\n}`
+      },
+      {
+        id: 12, day: 4, lang: "JS",
+        title: "فحص حالة اتصال الإنترنت لحظياً",
+        desc: "الاستماع لحدثي offline وonline لتنبيه المستخدم عند انقطاع الشبكة.",
+        code: `window.addEventListener("offline", () => console.log("انقطع الاتصال!"));\nwindow.addEventListener("online", () => console.log("عاد الاتصال!"));`
+      },
+      {
+        id: 13, day: 5, lang: "HTML",
+        title: "قسم الأسئلة الشائعة القابل للطي بدون JS",
+        desc: "إنشاء Accordion أصلي وسريع باستخدام وسمي details وsummary.",
+        code: `<details>\n  <summary>كم تستغرق مدة الشحن؟</summary>\n  <p>يصل الطلب خلال 2 إلى 4 أيام عمل.</p>\n</details>`
+      },
+      {
+        id: 14, day: 5, lang: "CSS",
+        title: "اقتصاص النص الطويل بعد 3 أسطر وإضافة (...)",
+        desc: "توحيد ارتفاع البطاقات بقص النص الزائد تلقائياً عبر line-clamp.",
+        code: `.card-text {\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}`
+      },
+      {
+        id: 15, day: 5, lang: "JS",
+        title: "تنسيق العملات والأرقام حسب الدولة",
+        desc: "تنسيق الأسعار والفواصل والعملة تلقائياً عبر Intl.NumberFormat.",
+        code: `const price = 14500.75;\nconst formatted = new Intl.NumberFormat("ar-DZ", {\n  style: "currency",\n  currency: "DZD",\n}).format(price);\nconsole.log(formatted);`
+      },
+      {
+        id: 16, day: 6, lang: "HTML",
+        title: "التحقق من رقم الهاتف والمدخلات بدون JS",
+        desc: "فرض نمط محدد للإدخال مباشرة داخل HTML باستخدام خاصية pattern.",
+        code: `<form>\n  <input type="text" pattern="[0-9]{10}" title="أدخل 10 أرقام فقط" required />\n  <button type="submit">إرسال</button>\n</form>`
+      },
+      {
+        id: 17, day: 6, lang: "CSS",
+        title: "تثبيت أبعاد الصور والفيديو لمنع قفزات الصفحة",
+        desc: "حجز نسبة أبعاد ثابتة (مثل 16/9) بسطر واحد عبر aspect-ratio.",
+        code: `.video-box {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}`
+      },
+      {
+        id: 18, day: 6, lang: "JS",
+        title: "منع توقف الموقع عند غياب بعض البيانات (?.)",
+        desc: "فحص وجود البيانات قبل قراءتها وتحديد قيمة بديلة عبر ??.",
+        code: `const user = { name: "أحمد" }; // لم يُضف عنوانه بعد\nconst city = user.address?.city ?? "غير محدد";\nconsole.log(city); // "غير محدد"`
+      },
+      {
+        id: 19, day: 7, lang: "HTML",
+        title: "تحميل الملفات بضغطة زر وتغيير اسمها",
+        desc: "إجبار المتصفح على تنزيل الملف مباشرة وتسميته عبر خاصية download.",
+        code: `<a href="/files/cv-2026.pdf" download="السيرة_الذاتية.pdf">\n  تحميل السيرة الذاتية\n</a>`
+      },
+      {
+        id: 20, day: 7, lang: "CSS",
+        title: "تغيير تصميم العنصر الأب بناءً على ما بداخله",
+        desc: "المحدد الأبوي :has() يغيّر مظهر البطاقة عند تحديد المربع بداخلها.",
+        code: `.card:has(input:checked) {\n  border: 2px solid #10b981;\n  background-color: #ecfdf5;\n}`
+      },
+      {
+        id: 21, day: 7, lang: "JS",
+        title: "حساب مجموع أسعار سلة المشتريات بسطر واحد",
+        desc: "جمع أسعار المنتجات في المصفوفة بنظافة عبر دالة reduce.",
+        code: `const cart = [{ price: 120 }, { price: 80 }, { price: 50 }];\nconst total = cart.reduce((sum, item) => sum + item.price, 0);\nconsole.log(total); // 250`
+      },
+      {
+        id: 22, day: 8, lang: "HTML",
+        title: "شريط قياس ذكي وملون تلقائياً",
+        desc: "وسم meter يغيّر لون الشريط (أخضر، أصفر، أحمر) حسب القيمة.",
+        code: `<label>مساحة القرص:</label>\n<meter min="0" max="100" low="30" high="80" optimum="20" value="85"></meter>`
+      },
+      {
+        id: 23, day: 8, lang: "CSS",
+        title: "أحجام خطوط متجاوبة بنعومة مع كل الشاشات",
+        desc: "دالة clamp() تضبط حجم الخط تلقائياً بين حد أدنى وأقصى.",
+        code: `h1 {\n  font-size: clamp(1.5rem, 4vw, 3rem);\n}`
+      },
+      {
+        id: 24, day: 8, lang: "JS",
+        title: "جلب البيانات من أكثر من API في نفس اللحظة",
+        desc: "تشغيل الطلبات المستقلة بالتوازي عبر Promise.all لاختصار الوقت.",
+        code: `const [users, posts] = await Promise.all([\n  fetch("/api/users").then((r) => r.json()),\n  fetch("/api/posts").then((r) => r.json()),\n]);`
+      },
+      {
+        id: 25, day: 9, lang: "HTML",
+        title: "فتح الكاميرا مباشرة من الهاتف لرفع صورة",
+        desc: "خاصية capture تفتح الكاميرا الأمامية أو الخلفية مباشرة من المتصفح.",
+        code: `<input type="file" accept="image/*" capture="environment" />`
+      },
+      {
+        id: 26, day: 9, lang: "CSS",
+        title: "تأثير الزجاج الضبابي الحديث (Glassmorphism)",
+        desc: "خلفية نصف شفافة مع backdrop-filter: blur لتأثير زجاجي أنيق.",
+        code: `.glass-card {\n  background: rgba(255, 255, 255, 0.15);\n  backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.3);\n}`
+      },
+      {
+        id: 27, day: 9, lang: "JS",
+        title: "تأخير البحث أثناء الكتابة لمنع ضغط السيرفر",
+        desc: "تقنية Debounce تنتظر توقف المستخدم عن الكتابة قبل إرسال الطلب.",
+        code: `let timer;\nsearchInput.addEventListener("input", (e) => {\n  clearTimeout(timer);\n  timer = setTimeout(() => fetchResults(e.target.value), 500);\n});`
+      },
+      {
+        id: 28, day: 10, lang: "HTML",
+        title: "إخفاء القوالب الجاهزة بدون تحميلها في الصفحة",
+        desc: "وسم template يحتفظ بالكود دون تحميل صوره حتى تستنسخه بـ JS.",
+        code: `<template id="card-tpl">\n  <div class="card">\n    <img src="avatar.png" alt="صورة" />\n  </div>\n</template>`
+      },
+      {
+        id: 29, day: 10, lang: "CSS",
+        title: "تفعيل الوضع المظلم التلقائي بمتغيرات CSS",
+        desc: "تبديل متغيرات الألوان تلقائياً حسب إعدادات نظام المستخدم.",
+        code: `:root { --bg: #ffffff; --text: #111111; }\n@media (prefers-color-scheme: dark) {\n  :root { --bg: #111111; --text: #ffffff; }\n}\nbody { background: var(--bg); color: var(--text); }`
+      },
+      {
+        id: 30, day: 10, lang: "JS",
+        title: "تجميع العناصر حسب الفئة بسطر واحد",
+        desc: "استخدم Object.groupBy لتصنيف أي مصفوفة إلى مجموعات منظمة.",
+        code: `const items = [\n  { name: "قميص", type: "ملابس" },\n  { name: "هاتف", type: "إلكترونيات" },\n];\nconst grouped = Object.groupBy(items, (item) => item.type);\nconsole.log(grouped);`
+      }
+    ];
+
+    const LANG_STYLES = {
+      HTML: {
+        cardClass: "card-html",
+        badgeClass: "border-orange-500/40 bg-orange-500/15 text-orange-400",
+        btnAccent: "hover:bg-orange-500 hover:text-zinc-950 hover:border-orange-500"
+      },
+      CSS: {
+        cardClass: "card-css",
+        badgeClass: "border-sky-400/40 bg-sky-400/15 text-sky-400",
+        btnAccent: "hover:bg-sky-400 hover:text-zinc-950 hover:border-sky-400"
+      },
+      JS: {
+        cardClass: "card-js",
+        badgeClass: "border-yellow-400/40 bg-yellow-400/15 text-yellow-300",
+        btnAccent: "hover:bg-yellow-400 hover:text-zinc-950 hover:border-yellow-400"
+      }
+    };
+
+    const STORAGE_KEY = "aimendev_30_saved_ids";
+    let state = {
+      lang: "ALL",
+      query: "",
+      onlySaved: false,
+      savedIds: loadSavedIds(),
+      copiedId: null
+    };
+
+    let toastTimer = null;
+    let copyResetTimer = null;
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function persistSavedIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.savedIds]));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      toastText.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2000);
+    }
+
+    async function copyToClipboard(text, epId) {
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        state.copiedId = epId;
+        render();
+        showToast(`تم نسخ كود الحلقة #${String(epId).padStart(2, "0")} بنجاح!`);
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          state.copiedId = null;
+          render();
+        }, 1800);
+      } else {
+        showToast("تعذّر النسخ التلقائي — يمكنك تحديد الكود يدوياً.");
+      }
+    }
+
+    function getFilteredEpisodes() {
+      const q = state.query.trim().toLowerCase();
+      return EPISODES.filter((ep) => {
+        if (state.onlySaved && !state.savedIds.has(ep.id)) return false;
+        if (state.lang !== "ALL" && ep.lang !== state.lang) return false;
+        if (!q) return true;
+        const numStr = String(ep.id);
+        const paddedNum = numStr.padStart(2, "0");
+        return (
+          numStr === q ||
+          paddedNum === q ||
+          `#${paddedNum}` === q ||
+          `#${numStr}` === q ||
+          ep.title.toLowerCase().includes(q) ||
+          ep.desc.toLowerCase().includes(q) ||
+          ep.code.toLowerCase().includes(q) ||
+          ep.lang.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function updateFilterButtonsUI() {
+      const buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.lang === state.lang;
+        if (isActive) {
+          btn.className = "filter-btn rounded-xl border border-white bg-white px-3.5 py-2 text-xs font-bold text-zinc-950 transition";
+        } else {
+          const lang = btn.dataset.lang;
+          let hoverColor = "hover:border-zinc-600 hover:text-white";
+          if (lang === "HTML") hoverColor = "hover:border-orange-500/50 hover:text-orange-400";
+          if (lang === "CSS") hoverColor = "hover:border-sky-400/50 hover:text-sky-400";
+          if (lang === "JS") hoverColor = "hover:border-yellow-400/50 hover:text-yellow-300";
+          btn.className = `filter-btn rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 ${lang !== "ALL" ? "code-font " : ""}text-xs font-semibold text-zinc-300 transition ${hoverColor}`;
+        }
+      });
+
+      const savedBtn = document.getElementById("savedToggleBtn");
+      const savedBadge = document.getElementById("savedCountBadge");
+      const activeModeLabel = document.getElementById("activeModeLabel");
+      savedBadge.textContent = String(state.savedIds.size);
+
+      if (state.onlySaved) {
+        savedBtn.className = "flex items-center gap-1.5 rounded-xl border border-amber-400/60 bg-amber-400/15 px-3 py-2 text-xs font-bold text-amber-300 transition";
+        activeModeLabel.classList.remove("hidden");
+      } else {
+        savedBtn.className = "flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-700 hover:text-white";
+        activeModeLabel.classList.add("hidden");
+      }
+    }
+
+    function render() {
+      updateFilterButtonsUI();
+
+      const filtered = getFilteredEpisodes();
+      const grid = document.getElementById("cardsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCount = document.getElementById("resultsCount");
+      const clearBtn = document.getElementById("clearSearchBtn");
+
+      if (state.query.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      resultsCount.textContent = `عرض ${filtered.length} من ${EPISODES.length} حلقة`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered
+        .map((ep) => {
+          const style = LANG_STYLES[ep.lang];
+          const padded = String(ep.id).padStart(2, "0");
+          const isSaved = state.savedIds.has(ep.id);
+          const isCopied = state.copiedId === ep.id;
+
+          return `
+            <article class="flex flex-col justify-between rounded-2xl border bg-[#141417] p-4 transition duration-200 ${style.cardClass}">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded-lg border px-2.5 py-1 code-font text-xs font-bold ${style.badgeClass}">${ep.lang} | #${padded}</span>
+                    <span class="rounded-lg bg-zinc-800/80 px-2 py-1 text-[11px] font-medium text-zinc-400">اليوم ${ep.day}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-action="save"
+                    data-id="${ep.id}"
+                    aria-label="${isSaved ? "إزالة من المحفوظة" : "حفظ الحلقة"}"
+                    class="rounded-lg border p-1.5 transition ${isSaved ? "border-amber-400/50 bg-amber-400/15 text-amber-300" : "border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"}"
+                  >
+                    <svg class="h-4 w-4" fill="${isSaved ? "currentColor" : "none"}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <h2 class="mt-3 text-base font-bold text-white">${escapeHtml(ep.title)}</h2>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-400">${escapeHtml(ep.desc)}</p>
+
+                <div dir="ltr" class="mt-3.5 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#0b0b0d]">
+                  <div class="flex items-center justify-between border-b border-zinc-800/70 bg-zinc-900/60 px-3 py-1.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+                    </div>
+                    <span class="code-font text-[10px] uppercase tracking-wider text-zinc-500">${ep.lang}</span>
+                  </div>
+                  <pre class="overflow-x-auto p-3.5 text-left code-font text-[12.5px] leading-relaxed text-zinc-100"><code>${escapeHtml(ep.code)}</code></pre>
+                </div>
+              </div>
+
+              <div class="mt-3.5">
+                <button
+                  type="button"
+                  data-action="copy"
+                  data-id="${ep.id}"
+                  class="flex w-full items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-bold transition ${
+                    isCopied
+                      ? "border-emerald-500 bg-emerald-500/20 text-emerald-300"
+                      : `border-zinc-700/80 bg-zinc-800/70 text-white ${style.btnAccent}`
+                  }"
+                >
+                  ${
+                    isCopied
+                      ? `<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>تم النسخ!</span>`
+                      : `<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg><span>نسخ الكود</span>`
+                  }
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Event Listeners
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      state.query = "";
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      input.focus();
+      render();
+    });
+
+    document.getElementById("filterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      state.lang = btn.dataset.lang;
+      render();
+    });
+
+    document.getElementById("savedToggleBtn").addEventListener("click", () => {
+      state.onlySaved = !state.onlySaved;
+      render();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.lang = "ALL";
+      state.query = "";
+      state.onlySaved = false;
+      document.getElementById("searchInput").value = "";
+      render();
+    });
+
+    document.getElementById("cardsGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const ep = EPISODES.find((item) => item.id === id);
+      if (!ep) return;
+
+      if (btn.dataset.action === "copy") {
+        copyToClipboard(ep.code, ep.id);
+      } else if (btn.dataset.action === "save") {
+        if (state.savedIds.has(id)) {
+          state.savedIds.delete(id);
+          showToast(`تمت إزالة الحلقة #${String(id).padStart(2, "0")} من المحفوظة`);
+        } else {
+          state.savedIds.add(id);
+          showToast(`تم حفظ الحلقة #${String(id).padStart(2, "0")}`);
+        }
+        persistSavedIds();
+        render();
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
